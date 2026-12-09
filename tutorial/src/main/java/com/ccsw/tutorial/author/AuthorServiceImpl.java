@@ -28,12 +28,8 @@ public class AuthorServiceImpl implements AuthorService {
     @Override
     public Page<Author> findPage(AuthorSearchDto dto) {
 
-        System.out.println("COUNT: " + authorRepository.count());
-
         Page<Author> page = authorRepository.findAll(dto.getPageable().getPageable());
-
-        System.out.println("TOTAL AUTORES: " + page.getTotalElements());
-
+        
         return page;
     }
 
