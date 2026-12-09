@@ -3,15 +3,13 @@ package com.ccsw.tutorial.author;
 import com.ccsw.tutorial.author.model.Author;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.CrudRepository;
 
 /**
  * @author ccsw
  *
  */
-
-public interface AuthorRepository extends JpaRepository<Author, Long> {
+public interface AuthorRepository extends CrudRepository<Author, Long> {
 
     /**
      * Método para recuperar un listado paginado de {@link Author}

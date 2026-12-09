@@ -65,19 +65,7 @@ public class PageableRequest implements Serializable {
     @JsonIgnore
     public Pageable getPageable() {
 
-        if (this.sort == null || this.sort.isEmpty()) {
-            return PageRequest.of(this.pageNumber, this.pageSize);
-        }
-
-        return PageRequest.of(
-                this.pageNumber,
-                this.pageSize,
-                Sort.by(
-                        sort.stream()
-                                .map(e -> new Sort.Order(e.getDirection(), e.getProperty()))
-                                .collect(Collectors.toList())
-                )
-        );
+        return PageRequest.of(this.pageNumber, this.pageSize, Sort.by(sort.stream().map(e -> new Sort.Order(e.getDirection(), e.getProperty())).collect(Collectors.toList())));
     }
 
     public static class SortRequest implements Serializable {

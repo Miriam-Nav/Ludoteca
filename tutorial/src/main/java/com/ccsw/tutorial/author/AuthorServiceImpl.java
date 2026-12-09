@@ -45,9 +45,6 @@ public class AuthorServiceImpl implements AuthorService {
             author = new Author();
         } else {
             author = this.authorRepository.findById(id).orElse(null);
-            if (author == null) {
-                throw new RuntimeException("Not exists");
-            }
         }
 
         BeanUtils.copyProperties(data, author, "id");
